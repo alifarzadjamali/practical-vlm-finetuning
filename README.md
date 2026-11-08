@@ -1,5 +1,7 @@
 # Fine-tune a vision-language model, one small step at a time
 
+The original code and documentation are available under the [MIT License](LICENSE). The two sample photos in `data/samples/images/` have no documented reuse licence, so they are excluded from the MIT grant. Replace them with images you have permission to use for your own project.
+
 Hey, welcome. This repo is a hands-on path for teaching a vision-language model (VLM) how to speak the language of your own domain.
 
 The example here is fashion. The same flow works for product photos, medical equipment, plants, warehouse parts, or any other image collection where a general model needs more specific answers.
