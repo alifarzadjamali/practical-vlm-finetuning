@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Training needs a CUDA GPU, so CI covers the data layer and the data-check lesson only.
+      - name: Install CPU PyTorch and check tools
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "pillow>=11,<13" pytest ruff
+      - name: Lint
+        run: ruff check src lessons tests
+      - name: Data tests
+        run: python -m pytest -q
+      - name: Check the sample dataset
+        run: python lessons/02_check_data.py

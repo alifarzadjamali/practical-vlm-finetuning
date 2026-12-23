@@ -1,5 +1,7 @@
 # Fine-tune a vision-language model, one small step at a time
 
+[![CI](https://github.com/alifarzadjamali/practical-vlm-finetuning/actions/workflows/ci.yml/badge.svg)](https://github.com/alifarzadjamali/practical-vlm-finetuning/actions/workflows/ci.yml)
+
 The original code and documentation are available under the [MIT License](LICENSE). The two sample photos in `data/samples/images/` have no documented reuse licence, so they are excluded from the MIT grant. Replace them with images you have permission to use for your own project.
 
 Hey, welcome. This repo is a hands-on path for teaching a vision-language model (VLM) how to speak the language of your own domain.
@@ -78,6 +80,8 @@ practical-vlm-finetuning/
 - Start with 50 to 100 carefully checked examples to test the idea. Most real projects need hundreds or thousands.
 - Compare against the base model. A lower training loss does not always mean better answers.
 - The default 4-bit setup is meant to lower memory use, but you still need a CUDA GPU for training.
+
+CI checks the dataset reader and the sample data on a CPU (`python -m pytest`, run with `PYTHONPATH=src`). It does not train, and this repo publishes no accuracy numbers: two sample images cannot support any.
 
 If something goes sideways, [the troubleshooting page](docs/troubleshooting.md) covers the common bumps without sending you down a rabbit hole.
 
