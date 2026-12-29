@@ -2,15 +2,9 @@
 
 [![CI](https://github.com/alifarzadjamali/practical-vlm-finetuning/actions/workflows/ci.yml/badge.svg)](https://github.com/alifarzadjamali/practical-vlm-finetuning/actions/workflows/ci.yml)
 
-The original code and documentation are available under the [MIT License](LICENSE). The two sample photos in `data/samples/images/` have no documented reuse licence, so they are excluded from the MIT grant. Replace them with images you have permission to use for your own project.
+I put these five lessons together around a fashion example. Start by asking Qwen2-VL 2B about one photo, save its answer, then try the same question after training a LoRA adapter on your own labelled images. Keeping that first answer gives you something to compare against.
 
-Hey, welcome. This repo is a hands-on path for teaching a vision-language model (VLM) how to speak the language of your own domain.
-
-The example here is fashion. The same flow works for product photos, medical equipment, plants, warehouse parts, or any other image collection where a general model needs more specific answers.
-
-We use Qwen2-VL 2B and LoRA because they make a friendly starting point. The project stays intentionally small: five lessons, one reusable Python package, and plain JSONL data.
-
-> The two included samples only show you the data format. They are nowhere near enough for a useful fine-tune. Bring a real dataset before judging the result.
+The two sample photos show how to lay out the data. I haven't published an accuracy result from them. The [lesson list](#the-path) gives you the commands in order.
 
 ## What you will learn
 
@@ -73,7 +67,7 @@ practical-vlm-finetuning/
 └── outputs/                 # created locally and ignored by git
 ```
 
-## A few honest expectations
+## Training limits
 
 - A fine-tune changes behavior and vocabulary. It does not magically add clean knowledge that is missing from your labels.
 - Keep a test set that training never touches.
@@ -90,3 +84,7 @@ If something goes sideways, [the troubleshooting page](docs/troubleshooting.md) 
 Fashion is just the demo. Change the prompt, replace the two JSONL files and images, then keep the rest of the flow. The code has no fashion-only training logic hiding inside it.
 
 That is the whole idea: understand the path once, then reuse it for a domain you actually care about.
+
+## Sample image terms
+
+The original code and documentation are available under the [MIT License](LICENSE). The two sample photos in `data/samples/images/` have no documented reuse licence, so they are excluded from the MIT grant. Replace them with images you have permission to use for your own project.
